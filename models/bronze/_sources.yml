@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: chinook
+    description: Raw Chinook sample database (digital music store).
+    schema: "{{ var('chinook_source_schema', {}).get(target.type, target.schema) }}"
+    # Unquoted identifiers let each engine apply its own case folding
+    # (Postgres -> lower, Oracle -> UPPER, SQL Server/MySQL -> as written).
+    quoting:
+      database: false
+      schema: false
+      identifier: false
+    tables:
+      - name: album
+        identifier: Album
+      - name: artist
+        identifier: Artist
+      - name: customer
+        identifier: Customer
+      - name: employee
+        identifier: Employee
+      - name: genre
+        identifier: Genre
+      - name: invoice
+        identifier: Invoice
+      - name: invoice_line
+        identifier: "{{ 'invoice_line' if var('chinook_naming', {}).get(target.type, 'pascal') == 'snake' else 'InvoiceLine' }}"
+      - name: media_type
+        identifier: "{{ 'media_type' if var('chinook_naming', {}).get(target.type, 'pascal') == 'snake' else 'MediaType' }}"
+      - name: playlist
+        identifier: Playlist
+      - name: playlist_track
+        identifier: "{{ 'playlist_track' if var('chinook_naming', {}).get(target.type, 'pascal') == 'snake' else 'PlaylistTrack' }}"
+      - name: track
+        identifier: Track

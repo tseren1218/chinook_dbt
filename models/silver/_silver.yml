@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: silver_customer
+    description: Cleaned customers enriched with their support rep.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_type
+        tests:
+          - accepted_values:
+              values: ['Individual', 'Business']
+      - name: support_rep_id
+        tests:
+          - relationships:
+              to: ref('silver_employee')
+              field: employee_id
+
+  - name: silver_employee
+    description: Cleaned employees enriched with their manager.
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+
+  - name: silver_track
+    description: Tracks enriched with album, artist, genre and media type.
+    columns:
+      - name: track_id
+        tests: [unique, not_null]
+      - name: artist_name
+        tests: [not_null]
+
+  - name: silver_invoice
+    description: Cleaned invoice headers.
+    columns:
+      - name: invoice_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('silver_customer')
+              field: customer_id
+
+  - name: silver_invoice_line
+    description: Cleaned invoice lines with computed line amount.
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: invoice_id
+        tests:
+          - relationships:
+              to: ref('silver_invoice')
+              field: invoice_id
+      - name: track_id
+        tests:
+          - relationships:
+              to: ref('silver_track')
+              field: track_id
+
+  - name: silver_playlist_track
+    description: Playlist membership with playlist names.
+    columns:
+      - name: playlist_id
+        tests: [not_null]
+      - name: track_id
+        tests: [not_null]

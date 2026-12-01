@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: gold_dim_customer
+    description: Customer dimension with lifetime purchase metrics.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: gold_dim_employee
+    description: Employee (sales support rep) dimension.
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+
+  - name: gold_dim_track
+    description: Track dimension with album, artist, genre and playlist count.
+    columns:
+      - name: track_id
+        tests: [unique, not_null]
+
+  - name: gold_fct_sales
+    description: Sales fact, one row per invoice line.
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('gold_dim_customer')
+              field: customer_id
+      - name: track_id
+        tests:
+          - relationships:
+              to: ref('gold_dim_track')
+              field: track_id
+      - name: employee_id
+        tests:
+          - relationships:
+              to: ref('gold_dim_employee')
+              field: employee_id
+
+  - name: gold_sales_by_country
+    description: Revenue and order KPIs per billing country.
+    columns:
+      - name: billing_country
+        tests: [unique, not_null]
+
+  - name: gold_sales_by_genre
+    description: Revenue and units sold per genre.
+    columns:
+      - name: genre_name
+        tests: [unique, not_null]
+
+  - name: gold_sales_by_year
+    description: Revenue and order KPIs per calendar year.
+    columns:
+      - name: invoice_year
+        tests: [unique, not_null]
+
+  - name: gold_employee_performance
+    description: Sales attributed to each support rep through their customers.
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]

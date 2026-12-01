@@ -1,0 +1,21 @@
+# Secrets / credentials
+*.pem
+*.key
+profiles.yml
+.env
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Python
+venv/
+.venv/
+__pycache__/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

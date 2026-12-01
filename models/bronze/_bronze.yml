@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: bronze_album
+    description: Raw albums, 1:1 with source, standardized column names.
+    columns:
+      - name: album_id
+        tests: [unique, not_null]
+
+  - name: bronze_artist
+    description: Raw artists.
+    columns:
+      - name: artist_id
+        tests: [unique, not_null]
+
+  - name: bronze_customer
+    description: Raw customers.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: bronze_employee
+    description: Raw employees.
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+
+  - name: bronze_genre
+    description: Raw music genres.
+    columns:
+      - name: genre_id
+        tests: [unique, not_null]
+
+  - name: bronze_invoice
+    description: Raw invoice headers.
+    columns:
+      - name: invoice_id
+        tests: [unique, not_null]
+
+  - name: bronze_invoice_line
+    description: Raw invoice lines.
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+
+  - name: bronze_media_type
+    description: Raw media types.
+    columns:
+      - name: media_type_id
+        tests: [unique, not_null]
+
+  - name: bronze_playlist
+    description: Raw playlists.
+    columns:
+      - name: playlist_id
+        tests: [unique, not_null]
+
+  - name: bronze_playlist_track
+    description: Raw playlist-to-track bridge.
+    columns:
+      - name: playlist_id
+        tests: [not_null]
+      - name: track_id
+        tests: [not_null]
+
+  - name: bronze_track
+    description: Raw tracks.
+    columns:
+      - name: track_id
+        tests: [unique, not_null]

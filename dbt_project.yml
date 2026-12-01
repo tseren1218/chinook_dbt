@@ -1,0 +1,47 @@
+name: 'chinook'
+version: '1.0.0'
+config-version: 2
+
+# profiles.yml is managed outside this repo. Expected: a profile named `chinook`
+# with one target per engine (e.g. sqlserver, postgres, oracle, mysql).
+profile: 'chinook'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Schema that holds the raw Chinook tables, per adapter (target.type).
+  chinook_source_schema:
+    sqlserver: dbo
+    postgres: public
+    oracle: chinook
+    mysql: Chinook
+
+  # Naming convention of the raw Chinook tables/columns, per adapter.
+  #   pascal -> Album.AlbumId        (classic Chinook scripts)
+  #   snake  -> album.album_id       (Chinook 1.4.5+ PostgreSQL script)
+  chinook_naming:
+    sqlserver: pascal
+    postgres: snake
+    oracle: pascal
+    mysql: pascal
+
+models:
+  chinook:
+    bronze:
+      +materialized: view
+      +tags: ["bronze"]
+    silver:
+      +materialized: table
+      +tags: ["silver"]
+    gold:
+      +materialized: table
+      +tags: ["gold"]
