@@ -20,9 +20,9 @@ clean-targets:
 vars:
   # Schema that holds the raw Chinook tables, per adapter (target.type).
   chinook_source_schema:
-    sqlserver: dbo
-    postgres: public
-    oracle: chinook
+    sqlserver: Chinook
+    postgres: chinook
+    oracle: Chinook
     mysql: Chinook
 
   # Naming convention of the raw Chinook tables/columns, per adapter.

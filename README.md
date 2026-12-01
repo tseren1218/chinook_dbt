@@ -43,9 +43,9 @@ Each engine stores Chinook in a different schema and with different naming conve
 ```yaml
 vars:
   chinook_source_schema:   # where the raw tables live
-    sqlserver: dbo
-    postgres: public
-    oracle: chinook
+    sqlserver: Chinook
+    postgres: chinook
+    oracle: Chinook
     mysql: Chinook
   chinook_naming:          # pascal = Album.AlbumId, snake = album.album_id
     sqlserver: pascal
